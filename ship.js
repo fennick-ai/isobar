@@ -112,10 +112,10 @@
   function rng(seed) { let s = seed >>> 0 || 1; return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
   const ISL = (x, y, r, name, port) => ({ x, y, r, name, port });
   const LEVELS = [
-    { id: 1, name: 'Maiden Voyage', seed: 11, days: 10, aims: [[0,.5,14],[0,.2,-9]], blurb: 'One steamer, one ocean crossing. Learn to read the chart.',
+    { id: 1, name: 'Maiden Voyage', seed: 3, days: 10, aims: [[0,.5,14],[0,.2,-9]], blurb: 'One steamer, one ocean crossing. Learn to read the chart.',
       islands: [ISL(5, 22, 1.4, 'Port Alder', 1), ISL(58, 10, 1.4, 'Cape Wren', 1), ISL(24, 16, 2.2), ISL(40, 22, 1.6), ISL(32, 7, 1.3)],
       ships: [{ type: 'steamer', name: 'Marigold', from: 0, to: 1 }] },
-    { id: 2, name: 'Two Cargoes', seed: 23, days: 10, aims: [[0,.4,14],[1,.55,13],[0,.75,-10]], blurb: 'Two steamers, opposite directions, and a storm that may or may not form.',
+    { id: 2, name: 'Two Cargoes', seed: 3, days: 10, aims: [[0,.4,14],[1,.55,13],[0,.75,-10]], blurb: 'Two steamers, opposite directions, and a storm that may or may not form.',
       islands: [ISL(5, 8, 1.4, 'Hollow Bay', 1), ISL(58, 24, 1.4, 'Saltmere', 1), ISL(30, 26, 1.8, 'Port Quill', 1), ISL(30, 5, 1.5), ISL(46, 14, 2.4), ISL(16, 17, 1.7)],
       ships: [{ type: 'steamer', name: 'Dunlin', from: 0, to: 1 }, { type: 'steamer', name: 'Corvid', from: 1, to: 2 }] },
     { id: 3, name: 'Under Sail', seed: 5, days: 11, aims: [[0,.4,15],[0,.7,14],[1,.5,13]], blurb: 'A clipper joins you. Wind is her engine: beam reaches are heaven, headwinds are purgatory.',
@@ -148,7 +148,7 @@
       let d = f * tot, px = sh.x, py = sh.y;
       for (let i = 1; i < route.length; i++) { const sl = Math.hypot(route[i].x - route[i - 1].x, route[i].y - route[i - 1].y); if (d <= sl) { const a = d / sl; px = route[i - 1].x + (route[i].x - route[i - 1].x) * a; py = route[i - 1].y + (route[i].y - route[i - 1].y) * a; break; } d -= sl; }
       const t0 = Math.max(0.3, f * T - 0.9);
-      events.push({ t0, x: Math.min(58, Math.max(6, px + 3 + r() * 2)), y: Math.min(27, Math.max(5, py + (r() - 0.5) * 5)), amp, sg: 3 + r() });
+      events.push({ t0, x: Math.min(58, Math.max(6, px + (r() - 0.5) * 3)), y: Math.min(27, Math.max(5, py + (r() - 0.5) * 5)), amp, sg: 3 + r() });
     }
     events.sort((a, b) => a.t0 - b.t0);
     return { islands, ships, seed: seedOverride || L.seed, days: L.days, events };
