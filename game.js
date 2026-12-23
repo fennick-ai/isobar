@@ -497,7 +497,7 @@ $('bsound').onclick = () => { sound = !sound; $('bsound').textContent = sound ? 
 
 // ------------------------------------------------------------ end of game
 function endGame() {
-  G.over = true; G.auto = false; G.anim = null; updateButtons();
+  G.over = true; G.auto = false; G.anim = null; setStatus('Voyage complete.'); updateButtons();
   let total = 0, mx = 0; const rows = [];
   for (const s of G.ships) { const sc = Sh.scoreShip(s), m = Sh.maxScore(s); total += sc; mx += m; rows.push('<tr><td>' + s.name + '</td><td>' + (s.sunk ? 'lost at sea' : s.done ? 'arrived ' + clock(Math.round(s.arrT)) + ', damage ' + Math.round(s.dmg) + '%' : 'never arrived') + '</td><td style="text-align:right">' + sc + '</td></tr>'); }
   const frac = total / mx, stars = frac >= 0.95 ? 3 : frac >= 0.75 ? 2 : frac >= 0.45 ? 1 : 0;
